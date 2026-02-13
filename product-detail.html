@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ZY Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; display: flex; align-items: baseline; gap: 0.5rem;">
+                        <span class="logo-text">ZY</span>
+                        <span class="logo-subtext">STORE</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="products.html?category=all" class="nav-link">All Products</a>
+                    <a href="products.html?category=smartphones" class="nav-link">Smartphones</a>
+                    <a href="products.html?category=computers" class="nav-link">Computers</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="cart.html" class="cart-btn">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="admin.html" class="admin-btn">👤</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Product Detail -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            <div id="productDetail"></div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title">ZY STORE</h4>
+                    <p class="footer-text">Your trusted source for premium tech products.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <a href="#" class="footer-link">About Us</a>
+                    <a href="#" class="footer-link">Contact</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact</h4>
+                    <p class="footer-text">Email: info@zystore.com</p>
+                    <p class="footer-text">Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ZY Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductDetail();
+        });
+        
+        function loadProductDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            if (!productId) {
+                window.location.href = 'products.html';
+                return;
+            }
+            
+            const product = getProductById(productId);
+            
+            if (!product) {
+                document.getElementById('productDetail').innerHTML = `
+                    <div style="text-align: center; padding: 4rem;">
+                        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Product not found</h2>
+                        <a href="products.html" class="btn btn-primary">Back to Products</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const finalPrice = product.discount 
+                ? (product.price * (1 - product.discount/100)).toFixed(0)
+                : product.price;
+            
+            const specsHtml = Object.entries(product.specs).map(([key, value]) => `
+                <div style="padding: 0.8rem 0; border-bottom: 1px solid rgba(0, 240, 255, 0.1);">
+                    <strong style="color: var(--accent-cyan); text-transform: capitalize;">${key.replace('_', ' ')}:</strong>
+                    <span style="color: var(--text-secondary); margin-left: 1rem;">${value}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('productDetail').innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                    <div>
+                        <div style="background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%); border-radius: 20px; padding: 4rem; text-align: center; position: relative; margin-bottom: 2rem;">
+                            <span style="font-size: 12rem; opacity: 0.3;">${product.icon}</span>
+                            ${product.discount ? `<div class="product-badge" style="position: absolute; top: 2rem; right: 2rem; font-size: 1.2rem; padding: 0.8rem 1.5rem;">-${product.discount}%</div>` : ''}
+                        </div>
+                        <div style="background: rgba(17, 22, 51, 0.6); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 15px; padding: 2rem;">
+                            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent-cyan);">Specifications</h3>
+                            ${specsHtml}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <a href="products.html?category=${product.category.toLowerCase()}" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600; margin-bottom: 1rem; display: inline-block;">
+                            ← Back to ${product.category}
+                        </a>
+                        
+                        <span class="product-category" style="display: inline-block; margin-bottom: 1rem;">${product.category}</span>
+                        
+                        <h1 style="font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900; margin-bottom: 1rem; line-height: 1.2;">
+                            ${product.name}
+                        </h1>
+                        
+                        <p style="color: var(--text-secondary); font-size: 1.2rem; line-height: 1.6; margin-bottom: 2rem;">
+                            ${product.description}
+                        </p>
+                        
+                        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                            ${product.discount ? `<span class="price-old" style="font-size: 1.5rem;">$${product.price}</span>` : ''}
+                            <span class="price-current" style="font-size: 3rem;">$${finalPrice}</span>
+                            ${product.discount ? `<span style="background: linear-gradient(135deg, var(--accent-green), #00cc6a); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700;">Save $${(product.price - finalPrice).toFixed(0)}</span>` : ''}
+                        </div>
+                        
+                        <div style="background: rgba(17, 22, 51, 0.6); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 15px; padding: 1.5rem; margin-bottom: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: var(--text-secondary); font-size: 1.1rem;">Availability:</span>
+                                <span style="font-weight: 700; color: ${product.stock > 0 ? 'var(--accent-green)' : 'var(--accent-red)'}; font-size: 1.2rem;">
+                                    ${product.stock > 0 ? `In Stock (${product.stock} units)` : 'Out of Stock'}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                            <button class="btn btn-primary" style="flex: 1; padding: 1.5rem; font-size: 1.2rem;" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                ${product.stock === 0 ? 'Out of Stock' : '🛒 Add to Cart'}
+                            </button>
+                        </div>
+                        
+                        <div style="background: rgba(0, 255, 136, 0.1); border: 1px solid var(--accent-green); border-radius: 15px; padding: 1.5rem;">
+                            <h4 style="color: var(--accent-green); font-weight: 700; margin-bottom: 1rem; font-size: 1.1rem;">✓ Purchase Benefits</h4>
+                            <ul style="list-style: none; color: var(--text-secondary); line-height: 2;">
+                                <li>✓ Free shipping on orders over $500</li>
+                                <li>✓ 30-day money-back guarantee</li>
+                                <li>✓ 1-year warranty included</li>
+                                <li>✓ 24/7 customer support</li>
+                                <li>✓ Secure payment processing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+    
+    <style>
+        @media (max-width: 968px) {
+            #productDetail > div {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</body>
+</html>

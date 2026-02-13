@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZY Store - Premium Tech Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text">ZY</span>
+                    <span class="logo-subtext">STORE</span>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="products.html?category=all" class="nav-link">All Products</a>
+                    <a href="products.html?category=smartphones" class="nav-link">Smartphones</a>
+                    <a href="products.html?category=computers" class="nav-link">Computers</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="cart.html" class="cart-btn">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="admin.html" class="admin-btn">👤</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to the Future of Tech</h1>
+                <p class="hero-subtitle">Discover the latest smartphones and computers with cutting-edge technology</p>
+                <div class="hero-buttons">
+                    <a href="products.html?category=smartphones" class="btn btn-primary">Shop Smartphones</a>
+                    <a href="products.html?category=computers" class="btn btn-secondary">Shop Computers</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Our most popular items</p>
+            </div>
+            
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Shop by Category</h2>
+            </div>
+            
+            <div class="categories-grid">
+                <a href="products.html?category=smartphones" class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3 class="category-title">Smartphones</h3>
+                    <p class="category-desc">Latest models from top brands</p>
+                </a>
+                
+                <a href="products.html?category=computers" class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3 class="category-title">Computers</h3>
+                    <p class="category-desc">High-performance laptops & desktops</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Free Shipping</h3>
+                    <p class="feature-desc">On orders over $500</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Secure Payment</h3>
+                    <p class="feature-desc">100% secure transactions</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">↩️</div>
+                    <h3 class="feature-title">Easy Returns</h3>
+                    <p class="feature-desc">30-day return policy</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">24/7 Support</h3>
+                    <p class="feature-desc">Always here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title">ZY STORE</h4>
+                    <p class="footer-text">Your trusted source for premium tech products.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <a href="#" class="footer-link">About Us</a>
+                    <a href="#" class="footer-link">Contact</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact</h4>
+                    <p class="footer-text">Email: info@zystore.com</p>
+                    <p class="footer-text">Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ZY Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+    <script>
+        // Load featured products on homepage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeaturedProducts();
+            updateCartCount();
+        });
+        
+        function loadFeaturedProducts() {
+            const products = getProducts();
+            const featured = products.filter(p => p.featured).slice(0, 4);
+            const grid = document.getElementById('featuredProducts');
+            
+            grid.innerHTML = featured.map(product => `
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);">
+                        <span style="font-size: 4rem; opacity: 0.3;">${product.icon}</span>
+                        ${product.discount ? `<div class="product-badge">-${product.discount}%</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${product.category}</span>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">
+                            ${product.discount ? `<span class="price-old">$${product.price}</span>` : ''}
+                            <span class="price-current">$${product.discount ? (product.price * (1 - product.discount/100)).toFixed(0) : product.price}</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                        <a href="product-detail.html?id=${product.id}" class="btn btn-secondary btn-block">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
